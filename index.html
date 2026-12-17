@@ -3,19 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HydroGuard AI — ESP32 Control</title>
+  <title>AquaNex — Maxxy AI Water Automation</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="hud-bg"></div>
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Header -->
     <header class="topbar">
       <div>
-        <h1>HydroGuard</h1>
-        <p class="subtitle">ESP32 Water Automation</p>
+        <div class="brand-row">
+          <span class="pulse-dot" id="maxxyDot"></span>
+          <h1>AquaNex</h1>
+        </div>
+        <p class="subtitle">Maxxy Voice &amp; ESP32 Control</p>
       </div>
       <div id="connBadge" class="badge sim">SIMULATION</div>
     </header>
+
+    <!-- Maxxy Voice HUD Bar -->
+    <section class="card maxxy-card">
+      <div class="row-between">
+        <div>
+          <div class="maxxy-tag">MAXXY AI VOICE ENGINE</div>
+          <div class="maxxy-line" id="maxxySpeech">Maxxy online. Standing by for telemetry.</div>
+        </div>
+        <button id="voiceToggleBtn" class="pill-btn active-pill">VOICE ON</button>
+      </div>
+      <div class="maxxy-actions">
+        <button id="testVoiceBtn" class="ghost-btn">Test Loud Alert</button>
+        <button id="repeatAlertBtn" class="ghost-btn">Repeat Last</button>
+      </div>
+    </section>
 
     <!-- Risk Status Banner -->
     <section id="statusBanner" class="banner normal">
@@ -23,44 +42,44 @@
       <div class="banner-desc" id="riskReason">All sensors within safe operating limits.</div>
     </section>
 
-    <!-- Connection Settings (For Tomorrow) -->
+    <!-- Live ESP32 Connection -->
     <section class="card compact">
       <div class="row-between">
-        <span class="label">Source Mode</span>
+        <span class="label">Telemetry Source</span>
         <button id="toggleLiveBtn" class="pill-btn">Switch to Live ESP32</button>
       </div>
       <div id="liveConfig" class="live-config hidden">
         <input id="espIpInput" type="text" placeholder="http://192.168.4.1" value="http://192.168.4.1" />
-        <button id="connectBtn" class="primary-btn small">Connect</button>
+        <button id="connectBtn" class="primary-btn">Connect</button>
       </div>
     </section>
 
-    <!-- Demo Scenario Switcher (For Tonight & Backup Demo) -->
+    <!-- Demo Scenario Switcher -->
     <section id="simPanel" class="card">
       <div class="card-title">Demo Scenarios (Sim Mode)</div>
       <div class="btn-grid">
         <button class="chip active" data-scene="normal">Normal</button>
         <button class="chip" data-scene="rise">Gradual Rise</button>
         <button class="chip" data-scene="surge">Rapid Surge</button>
-        <button class="chip" data-scene="leak">Leak / Overflow</button>
+        <button class="chip" data-scene="leak">Water Leak</button>
       </div>
     </section>
 
-    <!-- Live Telemetry Grid -->
+    <!-- Telemetry Grid -->
     <section class="grid-2">
       <div class="card stat">
         <span class="stat-label">Water Level</span>
-        <div class="stat-val"><span id="levelVal">14.2</span><small> cm</small></div>
-        <span class="stat-sub" id="riseRateVal">+0.0 cm/s</span>
+        <div class="stat-val"><span id="levelVal">12.0</span><small> cm</small></div>
+        <span class="stat-sub" id="riseRateVal">+0.00 cm/s</span>
       </div>
       <div class="card stat">
         <span class="stat-label">Flow Rate</span>
-        <div class="stat-val"><span id="flowVal">1.8</span><small> L/m</small></div>
-        <span class="stat-sub">Total: <span id="totalVal">12.6</span> L</span>
+        <div class="stat-val"><span id="flowVal">0.0</span><small> L/m</small></div>
+        <span class="stat-sub">Total: <span id="totalVal">0.0</span> L</span>
       </div>
       <div class="card stat">
         <span class="stat-label">Leak Sensor</span>
-        <div class="stat-val small-text" id="leakVal">DRY</div>
+        <div class="stat-val small-text ok" id="leakVal">DRY</div>
         <span class="stat-sub">FC-37 / YL-83</span>
       </div>
       <div class="card stat">
@@ -70,28 +89,28 @@
       </div>
     </section>
 
-    <!-- Automation & Pump Control -->
+    <!-- Automation & Relay Control -->
     <section class="card">
       <div class="row-between">
-        <span class="card-title no-margin">Automation & Control</span>
+        <span class="card-title no-margin">Automation &amp; Relay</span>
         <button id="modeBtn" class="mode-pill auto">AUTO MODE</button>
       </div>
 
       <div class="control-row">
         <div>
-          <div class="ctrl-title">Water Pump (Relay)</div>
+          <div class="ctrl-title">Water Pump</div>
           <div class="ctrl-sub" id="pumpSub">Controlled automatically by rules</div>
         </div>
         <button id="pumpBtn" class="switch-btn off">OFF</button>
       </div>
 
-      <button id="estopBtn" class="estop-btn">EMERGENCY STOP PUMP</button>
+      <button id="estopBtn" class="estop-btn">EMERGENCY CUTOFF</button>
     </section>
 
     <!-- Event Log -->
     <section class="card">
       <div class="row-between">
-        <span class="card-title no-margin">Live Event Log</span>
+        <span class="card-title no-margin">Maxxy &amp; System Log</span>
         <button id="clearLogBtn" class="text-btn">Clear</button>
       </div>
       <ul id="eventLog" class="log-list"></ul>
