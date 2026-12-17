@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HydroGuard AI — ESP32 Control</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div>
+        <h1>HydroGuard</h1>
+        <p class="subtitle">ESP32 Water Automation</p>
+      </div>
+      <div id="connBadge" class="badge sim">SIMULATION</div>
+    </header>
+
+    <!-- Risk Status Banner -->
+    <section id="statusBanner" class="banner normal">
+      <div class="banner-title" id="riskText">SYSTEM NORMAL</div>
+      <div class="banner-desc" id="riskReason">All sensors within safe operating limits.</div>
+    </section>
+
+    <!-- Connection Settings (For Tomorrow) -->
+    <section class="card compact">
+      <div class="row-between">
+        <span class="label">Source Mode</span>
+        <button id="toggleLiveBtn" class="pill-btn">Switch to Live ESP32</button>
+      </div>
+      <div id="liveConfig" class="live-config hidden">
+        <input id="espIpInput" type="text" placeholder="http://192.168.4.1" value="http://192.168.4.1" />
+        <button id="connectBtn" class="primary-btn small">Connect</button>
+      </div>
+    </section>
+
+    <!-- Demo Scenario Switcher (For Tonight & Backup Demo) -->
+    <section id="simPanel" class="card">
+      <div class="card-title">Demo Scenarios (Sim Mode)</div>
+      <div class="btn-grid">
+        <button class="chip active" data-scene="normal">Normal</button>
+        <button class="chip" data-scene="rise">Gradual Rise</button>
+        <button class="chip" data-scene="surge">Rapid Surge</button>
+        <button class="chip" data-scene="leak">Leak / Overflow</button>
+      </div>
+    </section>
+
+    <!-- Live Telemetry Grid -->
+    <section class="grid-2">
+      <div class="card stat">
+        <span class="stat-label">Water Level</span>
+        <div class="stat-val"><span id="levelVal">14.2</span><small> cm</small></div>
+        <span class="stat-sub" id="riseRateVal">+0.0 cm/s</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Flow Rate</span>
+        <div class="stat-val"><span id="flowVal">1.8</span><small> L/m</small></div>
+        <span class="stat-sub">Total: <span id="totalVal">12.6</span> L</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Leak Sensor</span>
+        <div class="stat-val small-text" id="leakVal">DRY</div>
+        <span class="stat-sub">FC-37 / YL-83</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Sensor Health</span>
+        <div class="stat-val small-text ok" id="sensorVal">ONLINE</div>
+        <span class="stat-sub">HC-SR04 + YF-S201</span>
+      </div>
+    </section>
+
+    <!-- Automation & Pump Control -->
+    <section class="card">
+      <div class="row-between">
+        <span class="card-title no-margin">Automation & Control</span>
+        <button id="modeBtn" class="mode-pill auto">AUTO MODE</button>
+      </div>
+
+      <div class="control-row">
+        <div>
+          <div class="ctrl-title">Water Pump (Relay)</div>
+          <div class="ctrl-sub" id="pumpSub">Controlled automatically by rules</div>
+        </div>
+        <button id="pumpBtn" class="switch-btn off">OFF</button>
+      </div>
+
+      <button id="estopBtn" class="estop-btn">EMERGENCY STOP PUMP</button>
+    </section>
+
+    <!-- Event Log -->
+    <section class="card">
+      <div class="row-between">
+        <span class="card-title no-margin">Live Event Log</span>
+        <button id="clearLogBtn" class="text-btn">Clear</button>
+      </div>
+      <ul id="eventLog" class="log-list"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
