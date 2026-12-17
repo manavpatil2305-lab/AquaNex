@@ -21,7 +21,7 @@
       <div id="connBadge" class="badge sim">SIMULATION</div>
     </header>
 
-    <!-- Maxxy Voice HUD Bar -->
+    <!-- Maxxy Voice HUD -->
     <section class="card maxxy-card">
       <div class="row-between">
         <div>
@@ -36,9 +36,12 @@
       </div>
     </section>
 
-    <!-- Risk Status Banner -->
+    <!-- Risk & Predictive ETA Banner -->
     <section id="statusBanner" class="banner normal">
-      <div class="banner-title" id="riskText">SYSTEM NORMAL</div>
+      <div class="row-between">
+        <div class="banner-title" id="riskText">SYSTEM NORMAL</div>
+        <div class="eta-pill" id="etaBadge">ETA: STABLE</div>
+      </div>
       <div class="banner-desc" id="riskReason">All sensors within safe operating limits.</div>
     </section>
 
@@ -57,11 +60,13 @@
     <!-- Demo Scenario Switcher -->
     <section id="simPanel" class="card">
       <div class="card-title">Demo Scenarios (Sim Mode)</div>
-      <div class="btn-grid">
+      <div class="btn-grid-3">
         <button class="chip active" data-scene="normal">Normal</button>
         <button class="chip" data-scene="rise">Gradual Rise</button>
         <button class="chip" data-scene="surge">Rapid Surge</button>
         <button class="chip" data-scene="leak">Water Leak</button>
+        <button class="chip" data-scene="blockage">Pipe Blockage</button>
+        <button class="chip" data-scene="fault">Sensor Fault</button>
       </div>
     </section>
 
@@ -89,6 +94,18 @@
       </div>
     </section>
 
+    <!-- Live Rolling Graph -->
+    <section class="card">
+      <div class="row-between" style="margin-bottom: 8px;">
+        <span class="card-title no-margin">Live Telemetry (60s)</span>
+        <div class="legend">
+          <span class="leg-dot cyan"></span><small>Level</small>
+          <span class="leg-dot green"></span><small>Flow</small>
+        </div>
+      </div>
+      <canvas id="telemetryChart" width="420" height="120"></canvas>
+    </section>
+
     <!-- Automation & Relay Control -->
     <section class="card">
       <div class="row-between">
@@ -107,11 +124,33 @@
       <button id="estopBtn" class="estop-btn">EMERGENCY CUTOFF</button>
     </section>
 
-    <!-- Event Log -->
+    <!-- Calibration Sliders -->
+    <section class="card">
+      <div class="card-title">Live Threshold Calibration</div>
+      <div class="slider-group">
+        <div class="row-between">
+          <label for="warnSlider">Warning Level</label>
+          <span class="slider-val"><span id="warnThreshVal">18</span> cm</span>
+        </div>
+        <input id="warnSlider" type="range" min="5" max="28" value="18" />
+      </div>
+      <div class="slider-group" style="margin-top: 10px;">
+        <div class="row-between">
+          <label for="critSlider">Critical Level</label>
+          <span class="slider-val"><span id="critThreshVal">25</span> cm</span>
+        </div>
+        <input id="critSlider" type="range" min="10" max="35" value="25" />
+      </div>
+    </section>
+
+    <!-- Event Log & CSV Export -->
     <section class="card">
       <div class="row-between">
         <span class="card-title no-margin">Maxxy &amp; System Log</span>
-        <button id="clearLogBtn" class="text-btn">Clear</button>
+        <div style="display:flex; gap:10px;">
+          <button id="exportCsvBtn" class="text-btn">Export CSV</button>
+          <button id="clearLogBtn" class="text-btn muted-btn">Clear</button>
+        </div>
       </div>
       <ul id="eventLog" class="log-list"></ul>
     </section>
