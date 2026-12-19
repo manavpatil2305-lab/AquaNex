@@ -2,7 +2,7 @@ let isLive = false;
 let voiceEnabled = true;
 let espBaseUrl = "http://192.168.4.1";
 let simScene = "normal";
-let lastSpoken = "Maxxy online. AquaNex water automation ready.";
+let lastSpoken = "Maxxy online. HydroShield water automation ready.";
 let lastAlertKey = "";
 let pumpOnSeconds = 0;
 let warnThreshold = 18;
@@ -353,7 +353,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `aquanex_telemetry_${Date.now()}.csv`;
+  a.download = `HydroShield_telemetry_${Date.now()}.csv`;
   a.click();
   URL.revokeObjectURL(url);
   logEvent("Telemetry exported to CSV");
@@ -368,7 +368,7 @@ voiceToggleBtn.addEventListener("click", () => {
 });
 
 testVoiceBtn.addEventListener("click", () => {
-  speakMaxxy("Maxxy reporting. AquaNex water monitoring and pump automation is active.", true);
+  speakMaxxy("Maxxy reporting. HydroShield water monitoring and pump automation is active.", true);
 });
 
 repeatAlertBtn.addEventListener("click", () => speakMaxxy(lastSpoken, true));
@@ -430,6 +430,6 @@ connectBtn.addEventListener("click", () => {
 
 document.getElementById("clearLogBtn").addEventListener("click", () => eventLog.innerHTML = "");
 
-logEvent("AquaNex + Maxxy full suite initialized in Simulation Mode");
+logEvent("HydroShield + Maxxy full suite initialized in Simulation Mode");
 renderUI();
 startLoop();
